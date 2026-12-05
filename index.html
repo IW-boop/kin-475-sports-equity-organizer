@@ -1,0 +1,1240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Power Dynamics, Intersectionality & Equity in Sports — Digital Graphic Organizer</title>
+  <!-- Load Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Load Inter Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'poppins'],
+          },
+          colors: {
+            slate: {
+              850: '#172033',
+            }
+          }
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Custom scrollbar & smooth micro-interactions */
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+
+    .fade-in {
+      animation: fadeIn 0.25s ease-out forwards;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-slate-50 text-slate-900 antialiased selection:bg-indigo-100 selection:text-indigo-900">
+
+  <!-- Toast Notification Banner -->
+  <div id="toast-banner" class="fixed bottom-5 right-5 z-50 hidden items-center gap-3 rounded-xl bg-slate-900 px-4 py-3 text-sm font-medium text-white shadow-xl transition-all duration-300">
+    <span id="toast-icon" class="flex h-6 w-6 items-center justify-center rounded-full bg-emerald-500/20 text-emerald-400">
+      <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+    </span>
+    <span id="toast-message">Action completed</span>
+  </div>
+
+  <!-- Top Navigation & Header -->
+  <header class="sticky top-0 z-30 border-b border-slate-200/80 bg-white/95 backdrop-blur-md">
+    <div class="mx-auto max-w-7xl px-4 py-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+        <div class="flex items-start gap-3.5">
+          <div class="mt-0.5 flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-indigo-600 text-white shadow-sm shadow-indigo-200">
+            <!-- Academic Network / Kinesiology Icon -->
+            <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <circle cx="12" cy="5" r="2.5" />
+              <circle cx="5" cy="18" r="2.5" />
+              <circle cx="19" cy="18" r="2.5" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 7.2L6.5 15.8M13.5 7.2l4 8.6M7.5 18h9" />
+            </svg>
+          </div>
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="inline-flex items-center rounded-full bg-indigo-50 px-2.5 py-0.5 text-xs font-semibold text-indigo-700 ring-1 ring-inset ring-indigo-600/20">
+                Interactive Digital Graphic Organizer
+              </span>
+              <span class="text-xs font-medium text-slate-400">KIN 475: Power &amp; Privilege in Sport</span>
+            </div>
+            <h1 class="mt-1 text-lg font-extrabold tracking-tight text-slate-900 sm:text-2xl">
+              Systemic Power, Intersectionality and Equity in Sports and Kinesiology
+            </h1>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Interactive Concept Flow Bar -->
+      <div class="mt-4 border-t border-slate-100 pt-3.5">
+        <div class="flex flex-col gap-2 lg:flex-row lg:items-center lg:justify-start lg:gap-4">
+          <span class="text-xs font-bold uppercase tracking-wider text-slate-400">The Path to Fair Play:</span>
+          <nav aria-label="Concept Flow Progression" class="flex flex-wrap items-center gap-2 lg:flex-1">
+            <!-- Node 1 -->
+            <button
+              onclick="navigateFromFlow('pillarA', 'identities')"
+              id="flow-node-1"
+              class="flow-node group flex items-center gap-2 rounded-lg border border-rose-200 bg-rose-50/80 px-4 py-1.5 text-xs font-semibold text-rose-800 transition hover:bg-rose-100 lg:grow lg:justify-center"
+            >
+              <span class="flex h-4 w-4 items-center justify-center rounded-full bg-rose-600 text-[10px] font-bold text-white">1</span>
+              <span>Social Labels &amp; Barriers to Participation</span>
+            </button>
+
+            <svg class="h-5 w-5 shrink-0 text-slate-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+            </svg>
+
+            <!-- Node 2 -->
+            <button
+              onclick="navigateFromFlow('pillarA', 'mechanisms')"
+              id="flow-node-2"
+              class="flow-node group flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-4 py-1.5 text-xs font-semibold text-slate-700 transition hover:border-indigo-300 hover:bg-indigo-50/50 lg:grow lg:justify-center"
+            >
+              <span class="flex h-4 w-4 items-center justify-center rounded-full bg-slate-200 text-[10px] font-bold text-slate-700 group-hover:bg-indigo-600 group-hover:text-white">2</span>
+              <span>Power Dynamics</span>
+            </button>
+
+            <svg class="h-5 w-5 shrink-0 text-slate-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+            </svg>
+
+            <!-- Node 3 -->
+            <button
+              onclick="navigateFromFlow('pillarB', null)"
+              id="flow-node-3"
+              class="flow-node group flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-4 py-1.5 text-xs font-semibold text-slate-700 transition hover:border-amber-300 hover:bg-amber-50/60 lg:grow lg:justify-center"
+            >
+              <span class="flex h-4 w-4 items-center justify-center rounded-full bg-slate-200 text-[10px] font-bold text-slate-700 group-hover:bg-amber-600 group-hover:text-white">3</span>
+              <span>Multiple Barriers to Fair Play</span>
+            </button>
+
+            <svg class="h-5 w-5 shrink-0 text-slate-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+            </svg>
+
+            <!-- Node 4 -->
+            <button
+              onclick="navigateFromFlow('pillarC', null)"
+              id="flow-node-4"
+              class="flow-node group flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-4 py-1.5 text-xs font-semibold text-slate-700 transition hover:border-emerald-300 lg:grow lg:justify-center"
+            >
+              <span class="flex h-4 w-4 items-center justify-center rounded-full bg-slate-200 text-[10px] font-bold text-slate-700 group-hover:bg-emerald-600 group-hover:text-white">4</span>
+              <span>Closing the Gap in Sports</span>
+            </button>
+          </nav>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Primary View Switcher Tabs -->
+  <div class="mx-auto w-full max-w-7xl px-4 pt-6 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-1 gap-3 lg:grid-cols-3" role="tablist" aria-label="Graphic Organizer Pillars">
+      <!-- Tab A -->
+      <button
+        role="tab"
+        aria-selected="true"
+        id="tab-pillarA"
+        onclick="switchPillar('pillarA')"
+        class="pillar-tab flex items-center justify-between rounded-2xl border-2 border-rose-600 bg-white p-4 text-left shadow-sm transition-all"
+      >
+        <div>
+          <h2 class="text-base font-bold text-slate-900">Unfair Systems &amp; Social Labels</h2>
+          <p class="mt-0.5 text-xs text-slate-500">Unspoken Norms &amp; Institutional Norms</p>
+        </div>
+        <img
+          class="h-24 w-40 shrink-0 rounded-xl border border-slate-200 bg-white object-contain shadow-sm"
+          src="women-rugby-team.png"
+          alt="Women's rugby team lined up on the field before a match"
+        />
+      </button>
+
+      <!-- Tab B -->
+      <button
+        role="tab"
+        aria-selected="false"
+        id="tab-pillarB"
+        onclick="switchPillar('pillarB')"
+        class="pillar-tab flex items-center justify-between rounded-2xl border-2 border-slate-200 bg-white/70 p-4 text-left transition-all hover:border-amber-300 hover:bg-white"
+      >
+        <div>
+          <h2 class="text-base font-bold text-slate-900">Hurdles of Inequality</h2>
+          <p class="mt-0.5 text-xs text-slate-500">Hands on Identity &amp; Barriers Chart</p>
+        </div>
+        <img
+          class="h-24 w-40 shrink-0 rounded-xl border border-slate-200 bg-white object-contain shadow-sm"
+          src="wheelchair-basketball.jpg"
+          alt="Wheelchair basketball player shooting during a game"
+        />
+      </button>
+
+      <!-- Tab C -->
+      <button
+        role="tab"
+        aria-selected="false"
+        id="tab-pillarC"
+        onclick="switchPillar('pillarC')"
+        class="pillar-tab flex items-center justify-between rounded-2xl border-2 border-slate-200 bg-white/70 p-4 text-left transition-all hover:border-emerald-300 hover:bg-white"
+      >
+        <div>
+          <h2 class="text-base font-bold text-slate-900">Paths to Fairness in Sports & Kinesiology</h2>
+          <p class="mt-0.5 text-xs text-slate-500">Four Pillars of Equality</p>
+        </div>
+        <img
+          class="h-24 w-40 shrink-0 rounded-xl border border-slate-200 bg-white object-contain shadow-sm"
+          src="four-paths-equality.png"
+          alt="Four arrows converging toward equality in sports"
+        />
+      </button>
+    </div>
+  </div>
+
+  <!-- Main Workspace Content -->
+  <main class="mx-auto w-full max-w-7xl flex-1 px-4 py-6 sm:px-6 lg:px-8">
+
+    <!-- =================================================================== -->
+    <!-- PILLAR A: UFAIR SYSTEMS AND SOCIAL LABELS       -->
+    <!-- =================================================================== -->
+    <section id="view-pillarA" class="pillar-view fade-in space-y-6">
+      <!-- Intro Banner -->
+      <div class="rounded-2xl border border-indigo-100 bg-gradient-to-r from-indigo-50/90 via-white to-teal-50/70 p-5 shadow-sm sm:p-6">
+        <div class="flex flex-col gap-4 md:flex-row md:items-center">
+          <div class="max-w-3xl">
+            <h3 class="text-lg font-bold text-slate-900 sm:text-xl">
+              How Social Labels Shape Access &amp; Participation in Sports and Kinesiology 
+            </h3>
+            <p class="mt-1.5 text-sm leading-relaxed text-slate-600">
+             In sports and kinesiology, attributes such as race, gender, and ability are frequently perceived as biological identifiers. However, factors like class and sexuality are often regarded as individual characteristics rather than as components of inequitable systems. In reality society influences all of these identifiers, with institutions attributing different levels of value, legitimacy, and access based on established rules and power dynamics. Click any identity chip or mechanism card below to examine how power operates.
+          </div>
+          <img
+            class="w-full max-w-xs shrink-0 rounded-xl border border-slate-200 bg-white shadow-sm md:w-72"
+            src="P&amp;P 3 copy.svg"
+            alt="Diverse athletes, including a wheelchair user, outside a locked gate marked Field Closed"
+          />
+        </div>
+      </div>
+
+      <!-- Interactive Node Map: Socially Constructed Identities -> Mechanisms of Power -->
+      <div class="grid grid-cols-1 gap-6 lg:grid-cols-12">
+        <!-- Left Column: Socially Constructed Identities (5 cols) -->
+        <div id="section-identities" class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm lg:col-span-5">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-3.5">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-rose-700">Step 1 • Foundational Constructs</span>
+              <h4 class="text-base font-bold text-slate-900">Social Labels</h4>
+            </div>
+            <span class="rounded-lg bg-rose-50 px-2.5 py-1 text-xs font-semibold text-rose-700">Select to Learn More</span>
+          </div>
+
+          <p class="mt-3 text-xs leading-relaxed text-slate-500">
+            Click a label below to explore how sports programs define a "normal" athlete—and who gets pushed to the sidelines:
+          </p>
+
+          <!-- Identity Selector Grid -->
+          <div id="identity-chips-container" class="mt-4 grid grid-cols-2 gap-2.5">
+            <!-- Populated via JS -->
+          </div>
+
+          <!-- Selected Identity Detail Box -->
+          <div id="identity-detail-box" class="mt-5 rounded-xl border border-rose-200 bg-rose-50/40 p-4 transition-all">
+            <!-- Populated via JS -->
+          </div>
+        </div>
+
+        <!-- Right Column: Mechanisms of Systemic Power (7 cols) -->
+        <div id="section-mechanisms" class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm lg:col-span-7">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-3.5">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">Step 2 • How Labels Shape Opportunity</span>
+              <h4 class="text-base font-bold text-slate-900">How Social Labels Shape Access in Sport</h4>
+            </div>
+            <span class="rounded-lg bg-indigo-50 px-2.5 py-1 text-xs font-semibold text-indigo-700">3 Core Mechanisms</span>
+          </div>
+
+          <p class="mt-3 text-xs leading-relaxed text-slate-500">
+            Click a card to explore how sport institutions, media, and rules use social labels to define the “normal” athlete and shape access, recognition, and advancement.
+          </p>
+
+          <!-- Mechanism Cards Accordion / Interactive Stack -->
+          <div id="mechanisms-container" class="mt-4 space-y-3.5">
+            <!-- Populated via JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- PILLAR B: INTERSECTING SYSTEMS OF OPPRESSION (MATRIX & SIMULATOR)   -->
+    <!-- =================================================================== -->
+    <section id="view-pillarB" class="pillar-view hidden fade-in space-y-6">
+      <!-- Intro Banner -->
+      <div class="rounded-2xl border border-amber-200/80 bg-gradient-to-r from-amber-50/90 via-white to-orange-50/60 p-5 shadow-sm sm:p-6">
+        <div class="flex flex-col justify-between gap-4 md:flex-row md:items-center">
+          <div class="max-w-3xl">
+            <h3 class="text-lg font-bold text-slate-900 sm:text-xl">
+              Overlapping Systems of Unfairness (Identity Grid)
+            </h3>
+            <p class="mt-1.5 text-sm leading-relaxed text-slate-600">
+              First introduced in 1989 by Kimberlé Crenshaw, <strong>intersectionality</strong> shows how multiple identities like race, class, gender, sexuality, religion, and disability “intersect” with one another and overlap to create disadvantage, oppression, and discrimination. Select two or more systems below to explore how they combine to shape who gets into sport, who moves into coaching or leadership positions, and how athletes are treated daily.
+            </p>
+          </div>
+          <object
+            class="h-64 w-48 shrink-0 rounded-xl border border-amber-200 bg-white shadow-sm"
+            data="PP%204.pdf#toolbar=0&amp;navpanes=0"
+            type="application/pdf"
+            aria-label="Intersectionality illustration showing race, gender, ability, sexuality, and class overlapping"
+          >
+            <a href="PP%204.pdf">Open the intersectionality illustration</a>
+          </object>
+        </div>
+      </div>
+
+      <!-- Interactive Intersectionality Builder Bar -->
+      <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+        <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-amber-600">Interactive Intersectionality Builder</span>
+            <h4 class="text-base font-bold text-slate-900">Pick Multiple Barriers to Compare</h4>
+          </div>
+          <div class="flex items-center gap-2">
+            <button
+              onclick="selectAllSystems()"
+              class="rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-slate-700 transition hover:bg-slate-100"
+            >
+              Select All 4
+            </button>
+            <button
+              onclick="resetSystemsPreset()"
+              class="rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-slate-700 transition hover:bg-slate-100"
+            >
+              Reset Default
+            </button>
+          </div>
+        </div>
+
+        <!-- System Toggles -->
+        <div id="oppression-toggles" class="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          <!-- Populated via JS -->
+        </div>
+
+        <!-- Dynamic Compounded Intersectional Synthesis Card -->
+        <div id="intersectional-synthesis-box" class="mt-5 rounded-2xl border-2 border-amber-300/80 bg-amber-50/50 p-5 transition-all">
+          <!-- Populated via JS -->
+        </div>
+      </div>
+
+      <!-- Comparative Matrix Table / Cards -->
+      <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+        <div class="mb-4 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <h4 class="text-base font-bold text-slate-900">How Overlapping Barriers Affect Athletes</h4>
+            <p class="text-xs text-slate-500">See how social labels and sport rules shape participation, leadership, and everyday experiences.</p>
+          </div>
+          <div class="flex flex-wrap gap-1.5">
+            <button onclick="filterMatrixDimension('all')" id="dim-btn-all" class="dim-filter-btn rounded-lg bg-slate-900 px-3 py-1.5 text-xs font-semibold text-white">All Areas</button>
+            <button onclick="filterMatrixDimension('access')" id="dim-btn-access" class="dim-filter-btn rounded-lg bg-slate-100 px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-200">Access &amp; Participation</button>
+            <button onclick="filterMatrixDimension('advancement')" id="dim-btn-advancement" class="dim-filter-btn rounded-lg bg-slate-100 px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-200">Leadership &amp; Opportunities</button>
+            <button onclick="filterMatrixDimension('lived')" id="dim-btn-lived" class="dim-filter-btn rounded-lg bg-slate-100 px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-200">Everyday Experiences</button>
+          </div>
+        </div>
+
+        <div id="oppression-matrix-cards" class="grid grid-cols-1 gap-4 md:grid-cols-2">
+          <!-- Populated via JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- PILLAR C: APPROACHES TO ADVANCING EQUITY                            -->
+    <!-- =================================================================== -->
+    <section id="view-pillarC" class="pillar-view hidden fade-in space-y-6">
+      <!-- Intro Banner -->
+      <div class="rounded-2xl border border-emerald-200/80 bg-gradient-to-r from-emerald-50/90 via-white to-teal-50/70 p-5 shadow-sm sm:p-6">
+        <div class="flex flex-col justify-between gap-4 md:flex-row md:items-center">
+          <div class="max-w-3xl">
+            <h3 class="text-lg font-bold text-slate-900 sm:text-xl">
+              How to Build Fairness Through Culture, Funding, Inclusion, and Rules
+            </h3>
+            <p class="mt-1.5 text-sm leading-relaxed text-slate-600">
+              Equity takes more than "equal treatment"; it requires changing the underlying systems and barriers that limit access. Explore the four areas below and use the interactive <strong>Equity Action Checklist</strong> to evaluate or plan interventions for a kinesiology program, athletic department, or community sports organization.
+            </p>
+          </div>
+          <div class="flex flex-col items-start gap-2 md:items-end">
+            <div class="inline-flex items-center gap-2 rounded-xl border border-emerald-200 bg-white px-3.5 py-2 shadow-sm">
+              <span class="text-xs font-semibold text-slate-600">Action Plan Progress:</span>
+              <span id="equity-progress-text" class="text-sm font-extrabold text-emerald-700">0 / 12</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4 Equity Domains Grid -->
+      <div id="equity-domains-grid" class="grid grid-cols-1 gap-5 lg:grid-cols-2">
+        <!-- Populated via JS -->
+      </div>
+
+      <!-- Custom Action Item Adder -->
+      <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+        <h4 class="text-sm font-bold text-slate-900">Add a Custom Equity Strategy to Your Organizer</h4>
+        <p class="mt-0.5 text-xs text-slate-500">Tailor this graphic organizer to your specific campus, clinic, team, or community context.</p>
+        <form onsubmit="addCustomEquityAction(event)" class="mt-3 flex flex-col gap-3 sm:flex-row">
+          <select id="custom-equity-domain" class="rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm font-medium text-slate-700 focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20">
+            <option value="cultural">Cultural Equity</option>
+            <option value="economic">Economic Equity</option>
+            <option value="social">Social Equity</option>
+            <option value="political">Political &amp; Policy Equity</option>
+          </select>
+          <input
+            type="text"
+            id="custom-equity-input"
+            placeholder="e.g., Audit biomechanics lab equipment for diverse body sizes..."
+            class="flex-1 rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 placeholder-slate-400 focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20"
+            required
+          />
+          <button
+            type="submit"
+            class="rounded-xl bg-emerald-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-emerald-700"
+          >
+            Add Strategy
+          </button>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="mt-auto border-t border-slate-200 bg-white py-5">
+    <div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-2 px-4 text-xs text-slate-500 sm:flex-row sm:px-6 lg:px-8">
+      <p>Digital Graphic Organizer • Systemic Power, Intersectionality &amp; Equity in Sports &amp; Kinesiology</p>
+    </div>
+  </footer>
+
+  <!-- =================================================================== -->
+  <!-- APPLICATION DATA & INTERACTIVE LOGIC                                -->
+  <!-- =================================================================== -->
+  <script>
+    // -------------------------------------------------------------------------
+    // 1. CURRICULUM DATA MODEL
+    // -------------------------------------------------------------------------
+    const PILLAR_A_IDENTITIES = [
+      {
+        id: 'race',
+        label: 'Race & Ethnicity',
+        tag: 'Racial Labeling',
+        construction: 'Race is a label shaped by society—not a biological determinant of who is athletic or smart..',
+        kinesiologyImpact: 'Racial stereotypes persist when commentators credit Black athletes’ success to "natural athleticism" and white athletes’ success to "work ethic, grit, and sport IQ." In exercise physiology, race-based medical formulas have also historically skewed health assessments',
+        keyQuestion: 'How do racial stereotypes affect which positions athletes play ("stacking") or how their pain is treated in athletic training rooms?'
+      },
+      {
+        id: 'gender',
+        label: 'Gender & Sex',
+        tag: 'Strict Gender Rules',
+        construction: 'Sports organizations enforce a strict two-gender system that treats cisgender male bodies as the standard for all athletes.',
+        kinesiologyImpact: 'Historically, exercise science research has left out female athletes because of menstrual-cycle hormone changes, creating major gaps in ACL injury prevention, low energy issues, and strength training. Trans and intersex athletes also face invasive testing and strict eligibility rules.',
+        keyQuestion: 'Whose bodies are treated as the standard in exercise physiology textbooks, and how does strict two-gender division affect non-binary and trans athletes?'
+      },
+      {
+        id: 'ability',
+        label: 'Ability & Disability',
+        tag: 'Ableist Ideology',
+        construction: 'What counts as “athletic ability” is shaped by rules, equipment, and facilities built only for non-disabled movement.',
+        kinesiologyImpact: 'Most kinesiology programs put disability into a single adapted PE course. While Oregon State University offers great community programs like IMPACT and Adapted Physical Activity courses, disability is still rarely integrated into core classes like biomechanics and motor control. Adaptive athletes are also frequently viewed as medical patients rather than elite athletes.',
+        keyQuestion: 'Imagine if a wheelchair user is blocked from entering a campus fitness center, is the barrier their body or in how the building is designed and campus policies?'
+      },
+      {
+        id: 'class',
+        label: 'Socioeconomic Class',
+        tag: 'Money, Resources & Access',
+        construction: 'Access to free time, good coaching, safe places to play or spots on travel ball teams comes down to family wealth, and how much money goes into  club travel is stratified by household wealth and local neighborhood funding.',
+        kinesiologyImpact: 'The rise of expensive “pay-to-play” youth sports has created an unfair playing field: wealthy kids can access specialized training, exposure to college scouts, and sports medicine care.  While kids from working-class families are left with underfunded public rec programs.',
+        keyQuestion: 'Why do communities often approve millions for elite stadium upgrades while cutting funding for free neighborhood parks, pools, and youth rec leagues?'
+      },
+      {
+        id: 'sexuality',
+        label: 'Sexuality',
+        tag: 'Heteronormativity',
+        construction: 'Traditional sports culture pushes men to conform to tough, heterosexual norms, while judging female athletes on their femininity and subjecting women who don’t fit traditional norms to invasive sex testing.',
+        kinesiologyImpact: 'LGBTQ+ athletes and coaches often deal with locker-room exclusion, slurs or harassment, and pressure to hide their identities, pushing many queer youth to drop out of sports at much higher rates.',
+        keyQuestion: 'In what ways do locker-room setups, teammates\' behavior, and what sponsors look for make queer athletes feel welcome or pushed out?'
+      },
+    ];
+
+    const PILLAR_A_MECHANISMS = [
+      {
+        id: 'normative',
+        title: '1. Institutional Standards Define the "Normal" Athlete',
+        badge: 'Normative Labels',
+        summary: 'Sport organizations and kinesiology programs often turn social labels into standards for what a “normal” athlete looks like and how they act. Anyone who doesn’t fit that mold can be treated like they don’t belong.',
+        examples: [
+          'Testing & Research:  Exercise science mostly studies white, non-disabled men, leaving out women, disabled athletes, and athletes of color, creating fitness standards that often leave out women, disabled athletes, and certain racial groups, creating benchmarks that poorly fit those athletes.',
+          'Equipment & Facilities: When uniforms, protective gear, and workout spaces are designed around a narrow image of a “normal” athlete, it can make sports less safe or accessible.',
+          'Coaching & Positioning: Stereotypes linked to race, gender, class, or sexuality can influence who is seen as powerful, technically skilled, or ready to lead.'
+        ],
+        reflectionPrompt: 'When you look at a fitness test, a sports rule, or a locker room, who was it clearly designed for, and who has to work around it?'
+      },
+      {
+        id: 'media',
+        title: '2. Media Repeats and Reinforces Social Labels',
+        badge: 'Cultural Stereotypes',
+        summary: 'Media coverage often treats athletes differently based on their identity, influencing whose talent is praised and whose achievements get overlooked.',
+        examples: [
+          'Racial Stereotype Commentary: Due to racial bias in sports media, the same performance is often described as "natural athleticism" for athletes of color, while white athletes are praised for their IQ, grit, and leadership.',
+          'Gender & Sexuality: Sports coverage often prioritizes women’s appearance or personal lives over their athletic skill, while LGBTQ+ athletes may face pressure to conceal their identity.',
+          'Disability Representation: Coverage of adaptive sports often focuses on pity or "overcoming" a disability for inspiration, instead of breaking down technique, speed, and game strategy.',
+        ],
+        reflectionPrompt: 'What labels do commentators and fans attach to different athletes, and how do those labels shape our view of an athlete’s ability or sense of belonging?'
+      },
+      {
+        id: 'gatekeeping',
+        title: '3. Rules and Resources Turn Labels Into Barriers',
+        badge: 'Structural Access',
+        summary: 'Eligibility rules, funding decisions, and program structures often open doors for some athletes while creating extra barriers for others.',
+        examples: [
+          'Cost & Travel Barriers: Club fees, equipment, and travel expenses add up fast; competitive sports often become accessible only to families with extra money to spare.',
+          'Eligibility & Facilities: When leagues enforce strict gender rules, locker-room policies, and physically inaccessible spaces, this often blocks trans, intersex, and disabled athletes from participating.',
+          'Coaching & Faculty Hiring: Stereotypes about who "looks like" a head coach or professor often block women, people of color, and disabled leaders from getting hired, mentored, or promoted.'
+        ],
+        reflectionPrompt: 'If you could rewrite one team rule, budget priority, or hiring policy to make sports more inclusive, what would you change first?'
+      }
+    ];
+
+    const PILLAR_B_SYSTEMS = [
+      {
+        id: 'racism',
+        name: 'Racism',
+        shortLabel: 'Racism',
+        colorClass: 'rose',
+        badgeBg: 'bg-rose-100 text-rose-800 border-rose-200',
+        activeCard: 'border-rose-500 bg-rose-50/70 ring-2 ring-rose-500/20',
+        dotColor: 'bg-rose-500',
+        access: 'Some schools and neighborhoods serving communities of color have fewer safe fields, pools, and well-funded teams, limiting where athletes can play.',
+        advancement: 'Racial stereotypes can shape which positions athletes are steered toward, while coaches and sports leaders may not reflect the athletes they serve.',
+        lived: 'Athletes of color may face racial stereotypes, extra scrutiny, and having their pain or concerns dismissed in sports settings.'
+      },
+      {
+        id: 'sexism',
+        name: 'Sexism & Heteronormativity',
+        shortLabel: 'Sexism',
+        colorClass: 'purple',
+        badgeBg: 'bg-purple-100 text-purple-800 border-purple-200',
+        activeCard: 'border-purple-500 bg-purple-50/70 ring-2 ring-purple-500/20',
+        dotColor: 'bg-purple-500',
+        access: 'Women and LGBTQ+ athletes may receive less facility and media support; restrictive eligibility rules can also block trans and intersex athletes from participating.',
+        advancement: 'Women and LGBTQ+ people can face fewer opportunities for coaching, hiring, and leadership, even when they have the skills and experience.',
+        lived: 'Athletes may face body policing, harassment, or pressure to hide their gender identity or sexual orientation.'
+      },
+      {
+        id: 'ableism',
+        name: 'Ableism',
+        shortLabel: 'Ableism',
+        colorClass: 'sky',
+        badgeBg: 'bg-sky-100 text-sky-800 border-sky-200',
+        activeCard: 'border-sky-500 bg-sky-50/70 ring-2 ring-sky-500/20',
+        dotColor: 'bg-sky-500',
+        access: 'Inaccessible facilities, limited adaptive equipment, and PE programs that exclude disabled students can prevent them from participating.',
+        advancement: 'Disabled athletes and professionals may have fewer routes into coaching, administration, and research when programs treat disability only as a medical issue.',
+        lived: 'Disabled athletes can face low expectations, patronizing assumptions, and barriers in sports spaces.'
+      },
+      {
+        id: 'classism',
+        name: 'Classism',
+        shortLabel: 'Classism',
+        colorClass: 'amber',
+        badgeBg: 'bg-amber-100 text-amber-800 border-amber-200',
+        activeCard: 'border-amber-500 bg-amber-50/70 ring-2 ring-amber-500/20',
+        dotColor: 'bg-amber-500',
+        access: 'Team fees, travel costs, and specialized equipment can keep lower-income athletes out of teams and tournaments.',
+        advancement: 'Unpaid internships, costly credentials, and graduate-school requirements can make sports careers harder to enter without financial support.',
+        lived: 'Work schedules, transportation costs, or food insecurity can make it harder for lower-income athletes to train and compete consistently.'
+      }
+    ];
+
+    const PILLAR_C_DOMAINS = [
+      {
+        id: 'cultural',
+        title: '1. Cultural Equity',
+        subtitle: 'Transforming Narratives, Curricula & Representation',
+        accent: 'indigo',
+        borderClass: 'border-indigo-200',
+        headerBg: 'bg-indigo-50/70',
+        badgeClass: 'bg-indigo-100 text-indigo-800',
+        description: 'Challenges Eurocentric, able-bodied, and patriarchal norms by broadening what counts as legitimate movement, knowledge, and athletic excellence.',
+        strategies: [
+          { id: 'c1', text: 'Teach how race, gender, ability, class, and sexuality can shape who is seen as a typical athlete.' },
+          { id: 'c2', text: 'Review sports media and school promotions to ensure women and disabled athletes receive fair visibility and respectful coverage.' },
+          { id: 'c3', text: 'Train coaches and commentators to avoid stereotypes and evaluate athletes by their skills, not their identity.' }
+        ]
+      },
+      {
+        id: 'economic',
+        title: '2. Economic Equity',
+        subtitle: 'Redistributing Financial Resources & Dismantling Pay-to-Play',
+        accent: 'emerald',
+        borderClass: 'border-emerald-200',
+        headerBg: 'bg-emerald-50/70',
+        badgeClass: 'bg-emerald-100 text-emerald-800',
+        description: 'Eliminates wealth barriers so participation, athletic training, and kinesiology career pathways do not depend on family income.',
+        strategies: [
+          { id: 'e1', text: 'Pay kinesiology internships and coaching placements so students do not need family resources to enter sports careers.' },
+          { id: 'e2', text: 'Offer reduced fees, grants, and equipment-lending programs so cost does not keep athletes from participating.' },
+          { id: 'e3', text: 'Review budgets, facilities, scholarships, and equipment for unfair gaps across men’s, women’s, and adaptive sports.' }
+        ]
+      },
+      {
+        id: 'social',
+        title: '3. Social Equity',
+        subtitle: 'Universal Design, Belonging & Leadership Pipelines',
+        accent: 'teal',
+        borderClass: 'border-teal-200',
+        headerBg: 'bg-teal-50/70',
+        badgeClass: 'bg-teal-100 text-teal-800',
+        description: 'Redesigns physical spaces, team cultures, and mentorship networks so marginalized participants belong without assimilation.',
+        strategies: [
+          { id: 's1', text: 'Make gyms, fields, equipment, and PE activities accessible so athletes with and without disabilities can participate together.' },
+          { id: 's2', text: 'Provide inclusive locker rooms and clear support for athletes of all gender identities and sexual orientations.' },
+          { id: 's3', text: 'Create mentoring and hiring pathways for coaches and faculty from groups often left out of sports leadership.' }
+        ]
+      },
+      {
+        id: 'political',
+        title: '4. Political & Policy Equity',
+        subtitle: 'Institutional Governance, Accountability & Athlete Rights',
+        accent: 'amber',
+        borderClass: 'border-amber-200',
+        headerBg: 'bg-amber-50/70',
+        badgeClass: 'bg-amber-100 text-amber-800',
+        description: 'Institutionalizes equity through enforceable policies, transparent audits, and shared governance power.',
+        strategies: [
+          { id: 'p1', text: 'Review participation, facilities, and funding regularly; share the results and plans to fix identified barriers.' },
+          { id: 'p2', text: 'Use fair participation and eligibility policies that protect transgender, non-binary, and intersex athletes from discrimination.' },
+          { id: 'p3', text: 'Include athletes, students, and community members in sports decisions, with a clear way to report discrimination.' }
+        ]
+      }
+    ];
+
+    // -------------------------------------------------------------------------
+    // 2. APPLICATION STATE
+    // -------------------------------------------------------------------------
+    const state = {
+      activePillar: 'pillarA',
+      selectedIdentityId: 'race',
+      expandedMechanismId: 'normative',
+      selectedSystems: ['racism', 'sexism', 'ableism', 'classism'],
+      matrixDimensionFilter: 'all',
+      checkedEquityActions: new Set(['c1', 's1']),
+      customEquityActions: {
+        cultural: [],
+        economic: [],
+        social: [],
+        political: []
+      }
+    };
+
+    // Load saved state from localStorage if available
+    function loadPersistedState() {
+      try {
+        const savedChecks = localStorage.getItem('kin_organizer_checks');
+        if (savedChecks) state.checkedEquityActions = new Set(JSON.parse(savedChecks));
+
+        const savedCustom = localStorage.getItem('kin_organizer_custom_actions');
+        if (savedCustom) state.customEquityActions = JSON.parse(savedCustom);
+      } catch (e) {
+        console.warn('Could not load saved state:', e);
+      }
+    }
+
+    function persistState() {
+      try {
+        localStorage.setItem('kin_organizer_checks', JSON.stringify(Array.from(state.checkedEquityActions)));
+        localStorage.setItem('kin_organizer_custom_actions', JSON.stringify(state.customEquityActions));
+      } catch (e) {
+        console.warn('Could not save state:', e);
+      }
+    }
+
+    // -------------------------------------------------------------------------
+    // 3. NAVIGATION & FLOW CONTROL
+    // -------------------------------------------------------------------------
+    function switchPillar(pillarId) {
+      state.activePillar = pillarId;
+
+      // Update Tab Buttons
+      document.querySelectorAll('.pillar-tab').forEach(tab => {
+        tab.classList.remove('border-indigo-600', 'border-rose-600', 'border-amber-500', 'border-emerald-600', 'bg-white', 'shadow-sm');
+        tab.classList.add('border-slate-200', 'bg-white/70');
+        tab.setAttribute('aria-selected', 'false');
+      });
+
+      const activeTab = document.getElementById(`tab-${pillarId}`);
+      if (activeTab) {
+        activeTab.classList.remove('border-slate-200', 'bg-white/70');
+        activeTab.classList.add('bg-white', 'shadow-sm');
+        activeTab.setAttribute('aria-selected', 'true');
+
+        if (pillarId === 'pillarA') activeTab.classList.add('border-rose-600');
+        if (pillarId === 'pillarB') activeTab.classList.add('border-amber-500');
+        if (pillarId === 'pillarC') activeTab.classList.add('border-emerald-600');
+      }
+
+      // Toggle Views
+      document.querySelectorAll('.pillar-view').forEach(view => view.classList.add('hidden'));
+      const activeView = document.getElementById(`view-${pillarId}`);
+      if (activeView) {
+        activeView.classList.remove('hidden');
+      }
+
+      updateFlowNodeHighlight(pillarId);
+    }
+
+    function navigateFromFlow(pillarId, subSection) {
+      switchPillar(pillarId);
+      if (subSection) {
+        const el = document.getElementById(`section-${subSection}`);
+        if (el) {
+          el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          el.classList.add('ring-2', 'ring-indigo-400');
+          setTimeout(() => el.classList.remove('ring-2', 'ring-indigo-400'), 1100);
+        }
+      }
+    }
+
+    function updateFlowNodeHighlight(pillarId) {
+      const nodes = [
+        document.getElementById('flow-node-1'),
+        document.getElementById('flow-node-2'),
+        document.getElementById('flow-node-3'),
+        document.getElementById('flow-node-4')
+      ];
+
+      nodes.forEach(node => {
+        if (!node) return;
+        node.className = 'flow-node group flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-4 py-1.5 text-xs font-semibold text-slate-700 transition hover:bg-slate-50 lg:grow lg:justify-center';
+        const badge = node.querySelector('span');
+        if (badge) badge.className = 'flex h-4 w-4 items-center justify-center rounded-full bg-slate-200 text-[10px] font-bold text-slate-700';
+      });
+
+      if (pillarId === 'pillarA') {
+        nodes[0].className = 'flow-node group flex items-center gap-2 rounded-lg border border-rose-300 bg-rose-50 px-4 py-1.5 text-xs font-semibold text-rose-800 transition lg:grow lg:justify-center';
+        nodes[0].querySelector('span').className = 'flex h-4 w-4 items-center justify-center rounded-full bg-rose-600 text-[10px] font-bold text-white';
+        nodes[1].className = 'flow-node group flex items-center gap-2 rounded-lg border border-indigo-300 bg-indigo-50 px-4 py-1.5 text-xs font-semibold text-indigo-800 transition lg:grow lg:justify-center';
+        nodes[1].querySelector('span').className = 'flex h-4 w-4 items-center justify-center rounded-full bg-indigo-600 text-[10px] font-bold text-white';
+      } else if (pillarId === 'pillarB') {
+        nodes[2].className = 'flow-node group flex items-center gap-2 rounded-lg border border-amber-300 bg-amber-50 px-4 py-1.5 text-xs font-semibold text-amber-900 transition lg:grow lg:justify-center';
+        nodes[2].querySelector('span').className = 'flex h-4 w-4 items-center justify-center rounded-full bg-amber-600 text-[10px] font-bold text-white';
+      } else if (pillarId === 'pillarC') {
+        nodes[3].className = 'flow-node group flex items-center gap-2 rounded-lg border border-emerald-300 bg-emerald-50 px-4 py-1.5 text-xs font-semibold text-emerald-900 transition lg:grow lg:justify-center';
+        nodes[3].querySelector('span').className = 'flex h-4 w-4 items-center justify-center rounded-full bg-emerald-600 text-[10px] font-bold text-white';
+      }
+    }
+
+    // -------------------------------------------------------------------------
+    // 4. PILLAR A RENDERERS
+    // -------------------------------------------------------------------------
+    function renderPillarA() {
+      const chipsContainer = document.getElementById('identity-chips-container');
+      const detailBox = document.getElementById('identity-detail-box');
+      const mechContainer = document.getElementById('mechanisms-container');
+
+      // Render Identity Chips
+      chipsContainer.innerHTML = PILLAR_A_IDENTITIES.map(item => {
+        const isSelected = item.id === state.selectedIdentityId;
+        return `
+          <button
+            onclick="selectIdentity('${item.id}')"
+            class="flex flex-col items-start rounded-xl border p-3 text-left transition-all ${
+              isSelected
+                ? 'border-rose-600 bg-rose-600 text-white shadow-sm'
+                : 'border-slate-200 bg-slate-50/70 text-slate-800 hover:border-rose-300 hover:bg-rose-50/50'
+            }"
+          >
+            <span class="text-[10px] font-bold uppercase tracking-wider ${isSelected ? 'text-rose-100' : 'text-rose-700'}">
+              ${item.tag}
+            </span>
+            <span class="mt-0.5 text-xs font-bold sm:text-sm">${item.label}</span>
+          </button>
+        `;
+      }).join('');
+
+      // Render Selected Identity Details
+      const activeIdentity = PILLAR_A_IDENTITIES.find(i => i.id === state.selectedIdentityId) || PILLAR_A_IDENTITIES[0];
+      detailBox.innerHTML = `
+        <div class="flex items-center justify-between">
+          <span class="inline-flex items-center rounded-md bg-rose-100 px-2 py-0.5 text-xs font-bold text-rose-800">
+            ${activeIdentity.label}
+          </span>
+          <span class="text-[11px] font-semibold text-rose-700">${activeIdentity.tag}</span>
+        </div>
+        <p class="mt-2.5 text-xs font-semibold text-slate-900">
+          Social Construction:
+          <span class="font-normal text-slate-700">${activeIdentity.construction}</span>
+        </p>
+        <p class="mt-2 text-xs font-semibold text-slate-900">
+          In Kinesiology &amp; Sport:
+          <span class="font-normal text-slate-700">${activeIdentity.kinesiologyImpact}</span>
+        </p>
+        <div class="mt-3 rounded-lg border border-rose-200/80 bg-white p-2.5">
+          <span class="block text-[10px] font-bold uppercase tracking-wider text-rose-700">Think About It</span>
+          <p class="mt-0.5 text-xs italic text-slate-700">"${activeIdentity.keyQuestion}"</p>
+        </div>
+      `;
+
+      // Render Mechanisms Accordion
+      mechContainer.innerHTML = PILLAR_A_MECHANISMS.map(mech => {
+        const isExpanded = mech.id === state.expandedMechanismId;
+        return `
+          <div class="overflow-hidden rounded-xl border transition-all ${
+            isExpanded ? 'border-indigo-300 bg-indigo-50/20 shadow-xs' : 'border-slate-200 bg-white hover:border-indigo-200'
+          }">
+            <button
+              onclick="toggleMechanism('${mech.id}')"
+              class="flex w-full items-center justify-between gap-3 p-4 text-left"
+              aria-expanded="${isExpanded}"
+            >
+              <div>
+                <span class="inline-block rounded-md bg-indigo-100 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-indigo-700">
+                  ${mech.badge}
+                </span>
+                <h5 class="mt-1 text-sm font-bold text-slate-900">${mech.title}</h5>
+              </div>
+              <div class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-slate-100 text-slate-600 transition-transform ${
+                isExpanded ? 'rotate-180 bg-indigo-100 text-indigo-700' : ''
+              }">
+                <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                </svg>
+              </div>
+            </button>
+
+            ${
+              isExpanded
+                ? `
+              <div class="border-t border-indigo-100 bg-white px-4 pb-4 pt-3 space-y-3 fade-in">
+                <p class="text-xs leading-relaxed text-slate-700">${mech.summary}</p>
+                <div>
+                  <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Concrete Examples in Sport &amp; Kinesiology:</span>
+                  <ul class="mt-1.5 space-y-1.5">
+                    ${mech.examples
+                      .map(
+                        ex => `
+                      <li class="flex items-start gap-2 text-xs text-slate-700">
+                        <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-indigo-500"></span>
+                        <span>${ex}</span>
+                      </li>
+                    `
+                      )
+                      .join('')}
+                  </ul>
+                </div>
+                <div class="rounded-lg border border-slate-200/80 bg-slate-50 p-3">
+                  <div>
+                    <span class="block text-[10px] font-bold uppercase tracking-wider text-indigo-600">Reflection</span>
+                    <p class="text-xs text-slate-700">${mech.reflectionPrompt}</p>
+                  </div>
+                </div>
+              </div>
+            `
+                : ''
+            }
+          </div>
+        `;
+      }).join('');
+    }
+
+    function selectIdentity(id) {
+      state.selectedIdentityId = id;
+      renderPillarA();
+    }
+
+    function toggleMechanism(id) {
+      state.expandedMechanismId = state.expandedMechanismId === id ? null : id;
+      renderPillarA();
+    }
+
+    // -------------------------------------------------------------------------
+    // 5. PILLAR B RENDERERS (INTERSECTIONALITY SIMULATOR & MATRIX)
+    // -------------------------------------------------------------------------
+    function renderPillarB() {
+      const togglesContainer = document.getElementById('oppression-toggles');
+      const synthesisBox = document.getElementById('intersectional-synthesis-box');
+      const matrixContainer = document.getElementById('oppression-matrix-cards');
+
+      // Render Toggles
+      togglesContainer.innerHTML = PILLAR_B_SYSTEMS.map(sys => {
+        const isActive = state.selectedSystems.includes(sys.id);
+        return `
+          <button
+            onclick="toggleSystem('${sys.id}')"
+            class="flex items-center justify-between rounded-xl border-2 p-3.5 text-left transition-all ${
+              isActive ? sys.activeCard : 'border-slate-200 bg-slate-50/60 opacity-70 hover:opacity-100'
+            }"
+          >
+            <div class="flex items-center gap-2.5">
+              <span class="h-3 w-3 rounded-full ${sys.dotColor}"></span>
+              <span class="text-xs font-bold text-slate-900 sm:text-sm">${sys.name}</span>
+            </div>
+            <span class="flex h-5 w-5 items-center justify-center rounded-md border ${
+              isActive ? 'border-slate-900 bg-slate-900 text-white' : 'border-slate-300 bg-white'
+            }">
+              ${
+                isActive
+                  ? '<svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>'
+                  : ''
+              }
+            </span>
+          </button>
+        `;
+      }).join('');
+
+      // Render Dynamic Intersectional Synthesis
+      const activeSystems = PILLAR_B_SYSTEMS.filter(s => state.selectedSystems.includes(s.id));
+      synthesisBox.innerHTML = generateIntersectionalSynthesisHTML(activeSystems);
+
+      // Render Matrix Cards for Selected Systems
+      if (activeSystems.length === 0) {
+        matrixContainer.innerHTML = `
+          <div class="col-span-full rounded-xl border border-dashed border-slate-300 p-8 text-center">
+            <p class="text-sm font-semibold text-slate-600">No systems selected.</p>
+            <p class="mt-1 text-xs text-slate-500">Choose one or more systems above to see how they affect participation, leadership, and everyday experiences.</p>
+          </div>
+        `;
+        return;
+      }
+
+      const dim = state.matrixDimensionFilter;
+      matrixContainer.innerHTML = activeSystems
+        .map(sys => {
+          return `
+            <div class="rounded-2xl border border-slate-200 bg-slate-50/50 p-4 space-y-3 fade-in">
+              <div class="flex items-center justify-between border-b border-slate-200/80 pb-2.5">
+                <div class="flex items-center gap-2">
+                  <span class="h-3 w-3 rounded-full ${sys.dotColor}"></span>
+                  <h5 class="text-sm font-extrabold text-slate-900">${sys.name}</h5>
+                </div>
+                <span class="rounded-full border px-2.5 py-0.5 text-[11px] font-bold ${sys.badgeBg}">
+                  Selected System
+                </span>
+              </div>
+
+              ${
+                dim === 'all' || dim === 'access'
+                  ? `
+                <div class="rounded-xl bg-white p-3 border border-slate-200/70">
+                  <span class="block text-[10px] font-bold uppercase tracking-wider text-indigo-600">1. Access &amp; Participation</span>
+                  <p class="mt-1 text-xs leading-relaxed text-slate-700">${sys.access}</p>
+                </div>
+              `
+                  : ''
+              }
+
+              ${
+                dim === 'all' || dim === 'advancement'
+                  ? `
+                <div class="rounded-xl bg-white p-3 border border-slate-200/70">
+                  <span class="block text-[10px] font-bold uppercase tracking-wider text-amber-600">2. Leadership &amp; Opportunities</span>
+                  <p class="mt-1 text-xs leading-relaxed text-slate-700">${sys.advancement}</p>
+                </div>
+              `
+                  : ''
+              }
+
+              ${
+                dim === 'all' || dim === 'lived'
+                  ? `
+                <div class="rounded-xl bg-white p-3 border border-slate-200/70">
+                  <span class="block text-[10px] font-bold uppercase tracking-wider text-teal-600">3. Everyday Experiences in Sport</span>
+                  <p class="mt-1 text-xs leading-relaxed text-slate-700">${sys.lived}</p>
+                </div>
+              `
+                  : ''
+              }
+            </div>
+          `;
+        })
+        .join('');
+    }
+
+    function generateIntersectionalSynthesisHTML(activeSystems) {
+      if (activeSystems.length === 0) {
+        return `<p class="text-xs font-medium text-amber-900">Select at least two systems above to generate a compounded intersectional synthesis.</p>`;
+      }
+
+      if (activeSystems.length === 1) {
+        const s = activeSystems[0];
+        return `
+          <div class="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-amber-800">Single-Axis View: ${s.name}</span>
+              <p class="mt-1 text-xs leading-relaxed text-slate-800">
+                Currently viewing <strong>${s.name}</strong> in isolation. Toggle a second system (e.g., Classism or Ableism) to observe how intersecting oppressions compound barriers rather than merely adding up.
+              </p>
+            </div>
+          </div>
+        `;
+      }
+
+      const ids = activeSystems.map(s => s.id).sort().join('+');
+      const labels = activeSystems.map(s => s.shortLabel).join(' × ');
+
+      // Specific rich syntheses for key intersections + dynamic fallback
+      const customSyntheses = {
+        'ableism+classism+racism+sexism': {
+          title: 'Full Intersectional Synthesis: Racism × Sexism × Ableism × Classism',
+          scenario: 'Consider a low-income Black woman with a physical disability seeking competitive wheelchair basketball or collegiate kinesiology training:',
+          analysis:
+            'Classism restricts access to $5,000+ custom sport wheelchairs; ableism limits accessible campus gyms and inclusive coaching; racism reduces pain advocacy and medical trust in athletic training rooms; and sexism diminishes media visibility, sponsorship, and institutional funding. Single-axis policies (e.g., Title IX alone without ADA and economic reform) fail to remove these interlocked barriers.'
+        },
+        'racism+sexism': {
+          title: 'Gendered Racism in Sport: Racism × Sexism & Heteronormativity',
+          scenario: 'Black women and women of color in elite athletics and coaching pipelines:',
+          analysis:
+            'Face simultaneous racialized and gendered tropes—such as disproportionate scrutiny of hair, muscularity, and emotional expression, alongside sex-testing controversies and a "double glass ceiling" in head coaching and athletic administration.'
+        },
+        'ableism+classism': {
+          title: 'Economic & Physical Exclusion: Ableism × Classism',
+          scenario: 'Working-class youth and adults with disabilities accessing adaptive fitness or sport:',
+          analysis:
+            'Adaptive sports equipment (racing chairs, mono-skis, running blades) is rarely covered by basic health insurance. When combined with inaccessible public transit and underfunded municipal recreation programs, disabled individuals from low-income households are systematically priced and designed out of movement spaces.'
+        },
+        'classism+racism': {
+          title: 'Racialized Wealth & Spatial Stratification: Racism × Classism',
+          scenario: 'Youth sport specialization and kinesiology career entry:',
+          analysis:
+            'Historical residential segregation and wealth gaps intersect with "pay-to-play" club sport models and unpaid kinesiology internships, funneling affluent white youth into Olympic/collegiate pipelines while starving public school physical education and community parks.'
+        },
+        'ableism+sexism': {
+          title: 'Body Policing & Erasure: Sexism × Ableism',
+          scenario: 'Disabled women and non-binary athletes in fitness and sport media:',
+          analysis:
+            'Conventional feminine beauty norms and able-bodied athletic ideals collide, resulting in severe underrepresentation in sports media, lack of adaptive women’s locker-room accommodations, and medical dismissal of female athletes’ chronic conditions.'
+        }
+      };
+
+      const match = customSyntheses[ids];
+
+      if (match) {
+        return `
+          <div class="space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="inline-flex items-center gap-1.5 rounded-lg bg-amber-600 px-2.5 py-1 text-xs font-bold text-white">
+                Compounded Intersectional Analysis (${labels})
+              </span>
+              <span class="text-xs font-semibold text-amber-900">${activeSystems.length} Systems Intersecting</span>
+            </div>
+            <h5 class="text-sm font-extrabold text-slate-900">${match.title}</h5>
+            <p class="text-xs font-semibold text-amber-950">${match.scenario}</p>
+            <p class="text-xs leading-relaxed text-slate-800">${match.analysis}</p>
+          </div>
+        `;
+      }
+
+      // Dynamic multi-system synthesis
+      return `
+        <div class="space-y-2">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="inline-flex items-center gap-1.5 rounded-lg bg-amber-600 px-2.5 py-1 text-xs font-bold text-white">
+              Compounded Intersectional Analysis (${labels})
+            </span>
+            <span class="text-xs font-semibold text-amber-900">${activeSystems.length} Systems Intersecting</span>
+          </div>
+          <p class="text-xs leading-relaxed text-slate-800">
+            When <strong>${activeSystems.map(s => s.name).join(', ')}</strong> intersect in sports and kinesiology, barriers multiply rather than simply stack. Individuals navigating these overlapping systems simultaneously face <strong>resource and facility exclusions</strong>, <strong>gatekeeping from coaching and clinical leadership</strong>, and <strong>compounded stereotyping</strong> in daily physical activity environments. Effective equity work must address all ${activeSystems.length} dimensions simultaneously.
+          </p>
+        </div>
+      `;
+    }
+
+    function toggleSystem(systemId) {
+      if (state.selectedSystems.includes(systemId)) {
+        state.selectedSystems = state.selectedSystems.filter(id => id !== systemId);
+      } else {
+        state.selectedSystems.push(systemId);
+      }
+      renderPillarB();
+    }
+
+    function selectAllSystems() {
+      state.selectedSystems = PILLAR_B_SYSTEMS.map(s => s.id);
+      renderPillarB();
+    }
+
+    function resetSystemsPreset() {
+      state.selectedSystems = ['racism', 'sexism'];
+      state.matrixDimensionFilter = 'all';
+      updateDimensionFilterButtons();
+      renderPillarB();
+    }
+
+    function filterMatrixDimension(dim) {
+      state.matrixDimensionFilter = dim;
+      updateDimensionFilterButtons();
+      renderPillarB();
+    }
+
+    function updateDimensionFilterButtons() {
+      document.querySelectorAll('.dim-filter-btn').forEach(btn => {
+        btn.className = 'dim-filter-btn rounded-lg bg-slate-100 px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-200';
+      });
+      const activeBtn = document.getElementById(`dim-btn-${state.matrixDimensionFilter}`);
+      if (activeBtn) {
+        activeBtn.className = 'dim-filter-btn rounded-lg bg-slate-900 px-3 py-1.5 text-xs font-semibold text-white';
+      }
+    }
+
+    // -------------------------------------------------------------------------
+    // 6. PILLAR C RENDERERS (EQUITY APPROACHES & ACTION CHECKLIST)
+    // -------------------------------------------------------------------------
+    function renderPillarC() {
+      const grid = document.getElementById('equity-domains-grid');
+      let totalStrategies = 0;
+      let checkedCount = 0;
+
+      grid.innerHTML = PILLAR_C_DOMAINS.map(domain => {
+        const customItems = state.customEquityActions[domain.id] || [];
+        const allItems = [...domain.strategies, ...customItems];
+
+        allItems.forEach(st => {
+          totalStrategies++;
+          if (state.checkedEquityActions.has(st.id)) checkedCount++;
+        });
+
+        return `
+          <div class="flex flex-col overflow-hidden rounded-2xl border ${domain.borderClass} bg-white shadow-sm">
+            <div class="${domain.headerBg} border-b ${domain.borderClass} p-4 sm:p-5">
+              <div class="flex items-center justify-between gap-2">
+                <h4 class="text-base font-extrabold text-slate-900">${domain.title}</h4>
+                <span class="rounded-full px-2.5 py-0.5 text-[11px] font-bold ${domain.badgeClass}">
+                  ${domain.subtitle.split('&')[0].trim()}
+                </span>
+              </div>
+              <p class="mt-0.5 text-xs font-semibold text-slate-600">${domain.subtitle}</p>
+              <p class="mt-2 text-xs leading-relaxed text-slate-700">${domain.description}</p>
+            </div>
+
+            <div class="flex-1 p-4 sm:p-5 space-y-2.5">
+              <span class="block text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                Actionable Equity Interventions (Click to Check Off)
+              </span>
+              ${allItems
+                .map(st => {
+                  const isChecked = state.checkedEquityActions.has(st.id);
+                  return `
+                  <label
+                    class="flex cursor-pointer items-start gap-3 rounded-xl border p-3 transition-all ${
+                      isChecked
+                        ? 'border-emerald-300 bg-emerald-50/60'
+                        : 'border-slate-200/90 bg-slate-50/40 hover:border-slate-300 hover:bg-white'
+                    }"
+                  >
+                    <input
+                      type="checkbox"
+                      class="mt-0.5 h-4 w-4 rounded border-slate-300 text-emerald-600 focus:ring-emerald-500"
+                      ${isChecked ? 'checked' : ''}
+                      onchange="toggleEquityCheck('${st.id}')"
+                    />
+                    <span class="text-xs leading-relaxed ${
+                      isChecked ? 'font-medium text-emerald-950' : 'text-slate-700'
+                    }">
+                      ${st.text}
+                      ${st.isCustom ? '<span class="ml-1.5 inline-block rounded bg-slate-200 px-1.5 py-0.2 text-[10px] font-bold text-slate-700">Custom</span>' : ''}
+                    </span>
+                  </label>
+                `;
+                })
+                .join('')}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('equity-progress-text').textContent = `${checkedCount} / ${totalStrategies} Planned`;
+    }
+
+    function toggleEquityCheck(strategyId) {
+      if (state.checkedEquityActions.has(strategyId)) {
+        state.checkedEquityActions.delete(strategyId);
+      } else {
+        state.checkedEquityActions.add(strategyId);
+      }
+      persistState();
+      renderPillarC();
+    }
+
+    function addCustomEquityAction(event) {
+      event.preventDefault();
+      const domainId = document.getElementById('custom-equity-domain').value;
+      const inputEl = document.getElementById('custom-equity-input');
+      const text = inputEl.value.trim();
+      if (!text) return;
+
+      const newId = `custom_${Date.now()}`;
+      state.customEquityActions[domainId].push({
+        id: newId,
+        text,
+        isCustom: true
+      });
+      state.checkedEquityActions.add(newId);
+      inputEl.value = '';
+
+      persistState();
+      renderPillarC();
+      showToast('Added custom equity strategy to checklist');
+    }
+
+    // -------------------------------------------------------------------------
+    // 7. UTILITIES
+    // -------------------------------------------------------------------------
+    function showToast(message) {
+      const banner = document.getElementById('toast-banner');
+      const msgEl = document.getElementById('toast-message');
+      msgEl.textContent = message;
+      banner.classList.remove('hidden');
+      banner.classList.add('flex');
+
+      clearTimeout(window._toastTimeout);
+      window._toastTimeout = setTimeout(() => {
+        banner.classList.add('hidden');
+        banner.classList.remove('flex');
+      }, 3000);
+    }
+
+    // -------------------------------------------------------------------------
+    // 8. INITIALIZATION
+    // -------------------------------------------------------------------------
+    window.addEventListener('DOMContentLoaded', () => {
+      loadPersistedState();
+      renderPillarA();
+      renderPillarB();
+      renderPillarC();
+      switchPillar('pillarA');
+    });
+  </script>
+</body>
+</html>
